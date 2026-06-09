@@ -1,0 +1,11 @@
+{
+  "comment": "phaselimiter main.cpp の標準チェーン (mastering → pre_compression → loudness gain → limiter) を宣言的に記述した例",
+  "pipeline": [
+    {"type": "analyze_loudness"},
+    {"type": "analyze_multiband", "band_count": 20},
+    {"type": "reference_mastering", "matching_level": 0.5},
+    {"type": "pre_compression", "threshold_db": 6.0},
+    {"type": "loudness_normalize", "target_lufs": -9.0},
+    {"type": "fista_limiter", "ceiling_db": -0.5, "max_iter1": 50, "max_iter2": 200, "max_win": 4096}
+  ]
+}
